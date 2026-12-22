@@ -6,12 +6,18 @@ Il sito li converte da solo in bianco e nero. Dopo averli copiati, riavvia `npm 
 ritratto.jpg   Foto principale in alto. VERTICALE (es. 1200x1600). Maxime a mezzo busto, sfondo scuro.
 mani.jpg       Le sue mani con le carte, da vicino. Verticale o quadrata.
 scena.jpg      Maxime sul palco o tra il pubblico durante uno spettacolo. ORIZZONTALE (es. 1600x1000).
-firma.png      La sua firma: inchiostro nero su sfondo trasparente (oppure firma.svg).
 
 Facoltativo:
 showreel.mp4   Video breve (10-20 s, senza audio, max ~8 MB). Se c'è, parte in automatico in alto al posto del ritratto.
 
-live-1.jpg … live-4.jpg   Galleria "Da vicino, tra gli ospiti" (verticali 4:5).
+live-1.jpg … live-10.jpg   Galleria "Da vicino, tra gli ospiti" (verticali 4:5).
+
+Sezione "L'arte dello stupore" (orizzontali 3:2, es. 1600x1067; la numero 1 è quella grande):
+stupore-traversata-1.jpg, -2, -3 …   La Traversata di Leonardo
+stupore-premi-1.jpg, -2 …            Premi e riconoscimenti
+stupore-cupole-1.jpg, -2 …           Cupole Lido (video: stupore-cupole.mp4)
+stupore-spigno-1.jpg, -2 …           Festival di Spigno
+Si possono aggiungere quante foto si vuole: compaiono da sole.
 
 Le foto attuali sono già convertite in bianco e nero, ritagliate e alleggerite (max ~150 KB).
 Finché un file manca, al suo posto compare un riquadro con scritto il nome del file da aggiungere.

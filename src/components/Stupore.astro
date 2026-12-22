@@ -1,0 +1,100 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Act from './Act.astro';
+import Photo from './Photo.astro';
+import { ESIBIZIONI } from '../data/esibizioni';
+import { url } from '../scripts/url';
+
+const files = fs.readdirSync(path.join(process.cwd(), 'public', 'maxime'));
+const eventi = ESIBIZIONI.map((e) => {
+  const foto = files
+    .map((f) => f.match(new RegExp(`^(stupore-${e.id}-(\\d+))\\.(jpe?g|png|webp)$`)))
+    .filter((m) => m !== null)
+    .sort((a, b) => Number(a[2]) - Number(b[2]))
+    .map((m) => m[1]);
+  const has = (f: string) => (files.includes(f) ? url(`maxime/${f}`) : undefined);
+  // no photo yet: one slot naming the file to add
+  const [prima = `stupore-${e.id}-1`, ...altre] = foto;
+  return { ...e, prima, altre, video: has(`stupore-${e.id}.mp4`), poster: has(`stupore-${e.id}-video.jpg`) };
+});
+---
+
+<Act id="stupore" tone="dark">
+  <header class="st__head">
+    <h2 class="title" id="stupore-title">L'arte dello <em>stupore</em><span class="pip">.</span></h2>
+    <p class="st__sub">Esibizioni dal vivo</p>
+  </header>
+
+  <div class="st">
+    {
+      eventi.map((e) => (
+        <article class="st__event">
+          <div class:list={['st__media', e.video && 'st__media--video']}>
+            {e.video && (
+              <video class="st__video" src={e.video} poster={e.poster} controls playsinline preload={e.poster ? 'none' : 'metadata'} aria-label={`Video: ${e.titolo}`} />
+            )}
+            <div class="st__shot st__shot--main" data-deal>
+              <Photo name={e.prima} alt={e.alt?.[0] ?? e.titolo} />
+            </div>
+            {e.altre.length > 0 && (
+              <div class="st__more" style={e.formato && `--formato: ${e.formato}`}>
+                {e.altre.map((n, i) => (
+                  <div class="st__shot" data-deal>
+                    <Photo name={n} alt={e.alt?.[i + 1] ?? `${e.titolo}, foto ${i + 2}`} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <div class="st__words">
+            <h3 class="st__name">{e.titolo}</h3>
+            <p class="st__text">{e.testo}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Act>
+
+<style>
+  .st__head { margin-bottom: clamp(40px, 6vw, 80px); }
+  .st__sub { margin: var(--s-3) 0 0; font-family: var(--font-display); font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.2; color: var(--ash); }
+
+  .st { display: grid; gap: clamp(80px, 11vw, 160px); }
+  .st__event { display: grid; gap: var(--s-4); }
+  .st__media { display: grid; gap: var(--s-2); min-width: 0; }
+  .st__shot { aspect-ratio: var(--formato, 3 / 2); border-radius: var(--r-card); overflow: hidden; }
+  .st__more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+  /* an odd one out takes the whole row */
+  .st__more > .st__shot:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* videos are vertical, shot for phones */
+  .st__video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r-card); background: var(--void); }
+
+  .st__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .st__text { margin: var(--s-3) 0 0; max-width: 42ch; font-size: var(--t-lead); line-height: 1.6; color: var(--ash); }
+
+  @media (min-width: 600px) {
+    /* a video stands on the left, the photos stacked beside it at the same height */
+    .st__media--video { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+    .st__media--video .st__video { grid-row: 1 / -1; }
+    .st__media--video .st__shot { aspect-ratio: auto; height: 100%; min-height: 0; }
+    .st__media--video .st__shot :global(.photo) { position: absolute; inset: 0; }
+    .st__media--video .st__shot { position: relative; }
+  }
+
+  @media (min-width: 900px) {
+    /* the first one opens the section across the full width, words under it */
+    .st__event:first-child .st__shot--main { aspect-ratio: 21 / 9; }
+    .st__event:first-child .st__more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .st__event:first-child .st__words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px); align-items: baseline; }
+    .st__event:first-child .st__text { margin-top: 0; }
+    .st__event:not(:first-child) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(40px, 5vw, 80px); }
+  }
+</style>

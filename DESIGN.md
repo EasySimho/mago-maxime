@@ -122,13 +122,13 @@ components:
 
 **Creative North Star: "Il Teatro Buio"**
 
-A short, personal page about Maxime. The black stage stays, but the decoration has gone: no follow-spot, smoke, grain, act rail or numbered acts. What leads now is the person: his black-and-white photos (portrait, hands, a moment on stage), his first-person words and his handwritten signature. Rounded panels still lay one section over the previous like cards on a table. Everything is designed phone-first, because about 80% of visits come from phones.
+A short, personal page about Maxime. The black stage stays, but the decoration has gone: no follow-spot, smoke, grain, act rail or numbered acts. What leads now is the person: his black-and-white photos (portrait, hands, a moment on stage), and his first-person words. Rounded panels still lay one section over the previous like cards on a table. Everything is designed phone-first, because about 80% of visits come from phones.
 
-The page is five sections and nothing more: the hero (his portrait, name and booking), Chi sono (his voice, the hands photo, the signature, one quote), Lo spettacolo (the stage photo and the three arts as a short list), Per il tuo evento (four suits, each one tapping through to the pre-filled form) and Prenota (the ticket form).
+The page is six sections and nothing more: the hero (his portrait, name and booking), Chi sono (his voice, the hands photo, one quote), Lo spettacolo (the stage photo and the three arts as a short list), L'arte dello stupore (his live appearances, as proof before booking), Per il tuo evento (four suits, each one tapping through to the pre-filled form) and Prenota (the ticket form).
 
 **Key Characteristics:**
 - Photo-led and personal: every image is of Maxime, shown in black and white (`public/maxime/`), with honest slots until the files arrive.
-- First-person copy in his voice, signed with his own signature.
+- First-person copy in his voice; the quote is signed "~ Mago Maxime ~".
 - Rounded panels stacked over one another, alternating dark and chalk.
 - Fraunces Variable per il nome e i titoli (caldo, teatrale, ispirato ai caratteri d'inizio Novecento); Geist per la lettura.
 - Generous spacing: every section clears the nav and breathes.
@@ -277,7 +277,7 @@ Every corner is rounded:
 - **Disabled submit:** 55% opacity with a progress cursor and an "Invio in corso…" label.
 
 ### Navigation
-- **Logo: the signature.** "Mago Maxime" (nav and menu; plain "Maxime" as the signature under Chi sono) in a pen-signature hand with an underline swash (`src/components/Firma.astro`, pure SVG paths outlined from Herr Von Muellerhoff, SIL OFL), no capsule. It is drawn left to right as the page opens (1.5s clip reveal). It reads the first painted background beneath it and switches between chalk (dark ground, with a dark halo) and ink (light ground, with a chalk halo) so whatever scrolls under it never cuts the strokes. On phones (≤760px) it leaves the corner once the hero is passed; with the menu open it leaves the corner on every size and appears instead, large and chalk, on the closed curtain above the sections. The Menu control keeps its opaque void capsule.
+- **Logo: the signature.** "Mago Maxime" (nav and menu only) in a pen-signature hand with an underline swash (`src/components/Firma.astro`, pure SVG paths outlined from Herr Von Muellerhoff, SIL OFL), no capsule. It is drawn left to right as the page opens (1.5s clip reveal). It reads the first painted background beneath it and switches between chalk (dark ground, with a dark halo) and ink (light ground, with a chalk halo) so whatever scrolls under it never cuts the strokes. On phones (≤760px) it leaves the corner once the hero is passed; with the menu open it leaves the corner on every size and appears instead, large and chalk, on the closed curtain above the sections. The Menu control keeps its opaque void capsule.
 - "Prenota" is a red ticket stub. It is hidden below 560px; the menu stays.
 - **Menu: the stage curtain.** Opening it, two red velvet drapes (vertical folds, shadowed creases, light from above) slide in from the sides and unfurl until they meet: fast then settling (0.75s expo-out). Closing is the reverse feel: they part slowly, then whip away (0.65s ease-in). The sections are then written on the closed curtain in chalk Fraunces, centred, with WhatsApp, email and Instagram below. Hovering an act transforms it into expressive Fraunces italic. Picking a section jumps the page behind the closed curtain, then the drapes part on that scene. Escape closes it, scroll is locked, the red nav ticket hides while it is open, and reduced motion swaps the movement for a fade.
 
@@ -291,15 +291,15 @@ Every corner is rounded:
 - Actions: the red ticket **Chiama** (tel:, the number shown from 900px), WhatsApp (square key on phones, pill on desktop) and, on desktop only, a ghost pill "Richiedi un preventivo" to the form.
 
 ### Chi sono
-- Title "Tu credi nella *magia*?" with a red question mark; his paragraph with the words he wrote in capitals set as uppercase semibold; on the side the hands photo, "Non esibisco uno spettacolo preconfezionato…", his signature; then the quote with "— Maxime".
+- Title "Tu credi nella *magia*?" with a red question mark; his paragraph with the words he wrote in capitals set as uppercase semibold; on the side the hands photo, and, well clear of it (56–88px), "Non esibisco uno spettacolo preconfezionato…"; then the quote signed "~ Mago Maxime ~" in Fraunces. No drawn signature here: Maxime asked to remove it.
 
 ### Instagram
 - A block of its own in the footer (red Instagram glyph, "Seguimi su Instagram", the handle large) plus an Instagram pill beside WhatsApp in Prenota and in the contact stub.
 
 ### Footer
-- One last photo of Maxime laughing among the guests (`saluto.jpg` landscape, `saluto-telefono.jpg` 4:5 via `Photo`'s `mobile` prop) with "Ci vediamo alla prossima serata." and the red Prenota ticket.
+- One last photo of Maxime smiling behind a fan of cards (`saluto.jpg` landscape, `saluto-telefono.jpg` 4:5 via `Photo`'s `mobile` prop) with "Ci vediamo alla prossima serata." and the red Prenota ticket.
 - Phones: a 4:5 rounded card, words and ticket over a bottom gradient. ≥900px: words and ticket on the stage at the left (5fr), the photo at 3:2 on the right (7fr).
-- Then the Instagram block, then Instagram, TikTok, YouTube and the © line in ash. No giant wordmark, no suit row.
+- Then the Instagram block, then the © line in ash (Instagram is his only social link). No giant wordmark, no suit row.
 
 ### Mobile Booking Bar
 - Phones only (≤ 760px): a void capsule (22px radius) floating 12px above the bottom safe area, holding a full-width red ticket "Chiama" (tel:) and a 52px WhatsApp button. It hides on the hero (measured by scroll, since the hero is a sticky panel), on the booking act, the footer and when the menu is open.
@@ -307,18 +307,20 @@ Every corner is rounded:
 ### Photo slots
 - `public/maxime/ritratto|mani|scena.(jpg|png|webp)` render in grayscale. An optional `showreel.mp4` replaces the hero portrait. A missing file shows a dark slot naming the file to add.
 - The photos are in **colour** (warm, gently contrasted, saturation +12%, soft vignette; the hero background is darkened through a subject mask). Only the stage photo in Lo spettacolo (`scena.jpg`) is graded black and white. CSS applies no filter. `Photo` takes an optional `position` (object-position) to keep Maxime in frame on phone and desktop crops.
-- **Live gallery** (end of Lo spettacolo): `live-1…5` at 4:5 (five columns on desktop), rounded 18px, tilted ±1.2–1.4° like cards on the table. Phones swipe through a scroll-snap row; desktop shows four columns with the even ones dropped.
+- **Live gallery** (end of Lo spettacolo): `live-1…10` at 4:5 (two rows of five on desktop), rounded 18px, tilted ±1.2–1.4° like cards on the table. Phones swipe through a scroll-snap row; on desktop the even ones sit lower.
 
 ### Theatre bill (Lo spettacolo)
 - The three arts are set as a playbill: each name in uppercase Fraunces (350, clamp 2.1–4.6rem) with its small suit glyph, one ash line beside it (≥1000px) or under it. Hairlines between rows. The spiral glyph has 2.5 open turns so it holds at icon size.
+
+### L'arte dello stupore
+- Four live appearances in Maxime's order and words (`src/data/esibizioni.ts`): La Traversata di Leonardo, Premi e riconoscimenti, Parco acquatico Cupole Lido, Festival di Spigno. Dark tone, colour photos.
+- ≥900px: the first spans the full width (21:9) with its words beneath; the others set media (7fr) beside words (5fr). Phones: media, then words.
+- Media are picked up by file name: `stupore-<id>-1.jpg` (large), `-2`, `-3`… (pairs below, three across for the first event; `formato` sets their shape), optional vertical `stupore-<id>.mp4` (still: `stupore-<id>-video.jpg`) with controls, never autoplaying: beside the stacked photos from 600px, above them on phones.
 
 ### Event photos (Per il tuo evento)
 - One real photo per kind of evening (`public/maxime/evento-cuori|quadri|fiori|picche.jpg`, 4:5, pre-graded B&W): the guest under white drapes, the gala table, the stage microphone, the hands with the deck.
 - Each tile: 18px radius, a bottom gradient to void carrying the event name in chalk Fraunces (500) with an arrow, nothing else. The whole tile links to the form with the suit pre-selected.
 - Phones: one per row, landscape 3:2, served from dedicated crops (`evento-<seme>-largo.jpg`) through `Photo`'s `mobile` prop (a `<picture>` source below 900px). ≥900px: four portrait 4:5 tiles in a row. Hover zooms the photo 5% and nudges the arrow; focus draws a red ring.
-
-### Signature
-- `public/maxime/firma.(svg|png)` is shown on chalk and inverted on dark. Until it exists, a light italic typed name stands in.
 
 ## Do's and Don'ts
 

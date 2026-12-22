@@ -14,4 +14,4 @@ Facoltativo:
 - Recensioni vere di clienti, con il loro permesso: si possono rimettere in pagina.
 
 ## File da mettere in `public/maxime/`
-Vedi `public/maxime/LEGGIMI.txt`: `ritratto.jpg`, `mani.jpg`, `scena.jpg`, `firma.png` e, se c'è, `showreel.mp4`.
+Vedi `public/maxime/LEGGIMI.txt`: `ritratto.jpg`, `mani.jpg`, `scena.jpg` e, se c'è, `showreel.mp4`.

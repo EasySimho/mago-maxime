@@ -1,5 +1,5 @@
 {
-  "_nota": "SEGNAPOSTO da sostituire con i dati reali: telefono, whatsapp, email, social.instagram/tiktok/youtube, instagramNome, formEndpoint.",
+  "_nota": "SEGNAPOSTO ancora da sostituire: formEndpoint (finché manca, il modulo apre l'app di posta del visitatore).",
   "nome": "Maxime",
   "titolo": "Mago · Illusionista · Ipnotista",
   "claim": [
@@ -7,16 +7,14 @@
     "Meraviglia",
     "Memoria"
   ],
-  "telefono": "+39 333 000 0000",
-  "whatsapp": "393330000000",
-  "email": "info@magomaxime.it",
+  "telefono": "+39 377 093 2395",
+  "whatsapp": "393770932395",
+  "email": "maxime.mattioo@gmail.com",
   "zona": "Italia e estero",
   "social": {
-    "instagram": "https://instagram.com/magomaxime",
-    "tiktok": "https://tiktok.com/@magomaxime",
-    "youtube": "https://youtube.com/@magomaxime"
+    "instagram": "https://instagram.com/mago.maxime"
   },
-  "instagramNome": "@magomaxime",
+  "instagramNome": "@mago.maxime",
   "formEndpoint": "https://formspree.io/f/IL_TUO_ID",
   "domanda": "Tu credi nella magia?",
   "intro": "Per me la magia non è performare un semplice gioco di prestigio, ma piuttosto saper generare MERAVIGLIA, creare CONNESSIONI tra le persone e soprattutto EMOZIONARE, lasciando un RICORDO INDELEBILE.",

@@ -204,11 +204,11 @@ const canali = [
   .contact__phone-icon { width: 0.8em; height: 0.8em; color: var(--red); flex: none; }
   .contact__phone:hover .contact__number { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: var(--red); }
   .contact__quick-row { display: flex; gap: 8px; }
-  .contact__icon { width: 18px; height: 18px; }
+  .contact__icon { width: 18px; height: 18px; flex: none; }
 
   /* The ticket: chalk stock, a perforated stub, notches cut at the tear line */
   .ticket { cursor: auto; color-scheme: light; --stub: clamp(260px, 30%, 360px); }
-  .ticket .flip__inner { display: grid; }
+  .ticket .flip__inner { display: grid; grid-template-columns: minmax(0, 1fr); }
   .ticket .flip__face { position: relative; inset: auto; grid-area: 1 / 1; border-radius: var(--r-panel); }
   .ticket__face {
     display: grid;
@@ -275,7 +275,7 @@ const canali = [
   .ticket__seme input:focus-visible + .ticket__seme-chip { outline: 1px solid var(--ink); outline-offset: 3px; }
 
   .ticket__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-4); }
-  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .field--wide { grid-column: 1 / -1; }
   .field .label { color: var(--ash-ink); }
   .field abbr { text-decoration: none; }
@@ -288,6 +288,7 @@ const canali = [
     border-radius: 14px;
     padding: 14px 16px;
     min-height: 52px;
+    min-width: 0;
     resize: vertical;
     caret-color: var(--ink);
     transition: border-color var(--d-1), background var(--d-1);
@@ -332,6 +333,11 @@ const canali = [
     .ticket__form { padding: 28px 22px 32px; gap: var(--s-3); }
   }
   @media (max-width: 520px) {
-    .ticket__grid { grid-template-columns: 1fr; }
+    .ticket__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* The narrowest phones (320–360px): tighter labels, so nothing wraps or gets squeezed */
+  @media (max-width: 365px) {
+    .contact__quick { padding: 0 0.6em; gap: 0.6em; letter-spacing: 0.06em; }
+    .ticket__submit .btn { width: 100%; padding-left: 1.3em; justify-content: space-between; letter-spacing: 0.06em; white-space: nowrap; }
   }
 </style>

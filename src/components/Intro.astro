@@ -2,7 +2,6 @@
 import site from '../data/site.json';
 import Act from './Act.astro';
 import Photo from './Photo.astro';
-import Signature from './Signature.astro';
 
 // "Tu credi nella magia?" -> the last word set light italic, the question mark a red pip
 const words = site.domanda.replace(/\?\s*$/, '').split(' ');
@@ -22,13 +21,12 @@ const parts = site.intro.split(/(\b[A-ZÀ-Ý]{3,}(?:\s+[A-ZÀ-Ý]{3,})*\b)/);
         <Photo name="mani" alt={`Le mani di ${site.nome} che mostrano una carta dal mazzo`} />
       </figure>
       <p class="io__p">{site.serata}</p>
-      <Signature class="io__sig" />
     </div>
   </div>
 
   <blockquote class="io__quote">
     <p>{site.citazione}</p>
-    <footer class="label">{site.nome}</footer>
+    <footer class="io__by">~ Mago {site.nome} ~</footer>
   </blockquote>
 </Act>
 
@@ -39,8 +37,8 @@ const parts = site.intro.split(/(\b[A-ZÀ-Ý]{3,}(?:\s+[A-ZÀ-Ý]{3,})*\b)/);
   /* his capitals, kept as capitals but set as a quiet weight change rather than shouting */
   .io__lead strong { font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.86em; }
   .io__photo { margin: 0; aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; rotate: 2deg; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5); }
-  .io__p { margin: var(--s-4) 0 0; font-size: var(--t-lead); line-height: 1.6; max-width: 38ch; color: var(--ash-ink); }
-  :global(.io__sig) { margin-top: var(--s-4); }
+  /* clear of the photo, whose tilt and shadow reach below its box */
+  .io__p { margin: clamp(56px, 6vw, 88px) 0 0; font-size: var(--t-lead); line-height: 1.6; max-width: 38ch; color: var(--ash-ink); }
   .io__quote { margin: clamp(96px, 14vw, 180px) 0 0; }
   .io__quote p {
     margin: 0;
@@ -54,8 +52,7 @@ const parts = site.intro.split(/(\b[A-ZÀ-Ý]{3,}(?:\s+[A-ZÀ-Ý]{3,})*\b)/);
   }
   .io__quote p::before { content: '“'; }
   .io__quote p::after { content: '”'; }
-  .io__quote footer { margin-top: var(--s-3); color: var(--ash-ink); }
-  .io__quote footer::before { content: '— '; }
+  .io__by { margin-top: var(--s-4); font-family: var(--font-display); font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 400; line-height: 1.2; color: var(--ash-ink); }
 
   @media (min-width: 900px) {
     .io { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: clamp(48px, 7vw, 120px); }

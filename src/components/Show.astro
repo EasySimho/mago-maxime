@@ -12,11 +12,16 @@ const arti: { s: Seme | 'spirale'; nome: string; testo: string }[] = [
 ];
 
 const live = [
-  { name: 'live-1', alt: `${site.nome} prepara un effetto con le carte a una festa in giardino` },
-  { name: 'live-2', alt: `${site.nome} sorride mentre mostra le carte a un ospite` },
+  { name: 'live-1', alt: `${site.nome} fa ridere un tavolo di ospiti con le carte in mano` },
+  { name: 'live-2', alt: `${site.nome} di spalle fa sorridere due invitati in giardino` },
   { name: 'live-3', alt: `${site.nome} esegue un effetto tra le mani di un'ospite` },
-  { name: 'live-4', alt: `Le mani di ${site.nome} estraggono una carta dal mazzo` },
-  { name: 'live-5', alt: `${site.nome} mostra l'asso di cuori comparso sul suo braccio` },
+  { name: 'live-4', alt: 'La piazza piena di pubblico davanti al palco illuminato, di sera' },
+  { name: 'live-5', alt: `${site.nome} mostra un effetto da vicino in mezzo alla piazza` },
+  { name: 'live-6', alt: `${site.nome} coinvolge due ospiti a un ricevimento in giardino` },
+  { name: 'live-7', alt: `Gli ospiti al tavolo applaudono ${site.nome}` },
+  { name: 'live-8', alt: `${site.nome} sorride mentre mostra le carte a un ospite` },
+  { name: 'live-9', alt: `${site.nome} chinato tra i bambini durante una festa` },
+  { name: 'live-10', alt: `${site.nome} con la mano alzata davanti a un tavolo di ospiti` },
 ];
 ---
 
@@ -115,7 +120,7 @@ const live = [
   .live__item:nth-child(even) { rotate: 1.4deg; translate: 0 10px; }
 
   @media (min-width: 900px) {
-    .live__strip { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin: 0; padding: 0; overflow: visible; }
+    .live__strip { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(48px, 5vw, 72px) clamp(14px, 1.6vw, 24px); margin: 0; padding: 0; overflow: visible; }
     .live__item:nth-child(even) { translate: 0 28px; }
   }
 

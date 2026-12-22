@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <!-- One last look at him, with the one thing left to do -->
     <div class="footer__card">
-      <Photo name="saluto" mobile="saluto-telefono" alt={`${site.nome} ride tra gli ospiti a una festa`} position="40% 20%" />
+      <Photo name="saluto" mobile="saluto-telefono" alt={`${site.nome} sorride con un ventaglio di carte in mano`} />
       <div class="footer__over">
         <p class="footer__line">Ci vediamo<br /><em>alla prossima serata</em><span class="pip">.</span></p>
         <a href="#prenota" class="btn btn--ticket">
@@ -31,11 +31,6 @@ const year = new Date().getFullYear();
     </a>
 
     <div class="footer__bottom">
-      <ul class="footer__social">
-        <li><a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href={site.social.tiktok} target="_blank" rel="noopener">TikTok</a></li>
-        <li><a href={site.social.youtube} target="_blank" rel="noopener">YouTube</a></li>
-      </ul>
       <p class="label footer__legal">© {year} Mago {site.nome}</p>
     </div>
   </div>
@@ -118,19 +113,6 @@ const year = new Date().getFullYear();
     margin-top: var(--s-3);
   }
   .footer__legal { margin: 0; color: var(--ash); }
-  .footer__social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
-  .footer__social a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: var(--t-label);
-    letter-spacing: var(--track-label);
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--ash);
-    transition: color var(--d-1);
-  }
-  .footer__social a:hover { color: var(--chalk); }
 
   /* wide screens: the words on the stage at the left, the photo beside them */
   @media (min-width: 900px) {

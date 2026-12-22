@@ -2,6 +2,7 @@
 export const ACTS = [
   { id: 'io', name: 'Chi sono' },
   { id: 'spettacolo', name: 'Lo spettacolo' },
+  { id: 'stupore', name: "L'arte dello stupore" },
   { id: 'eventi', name: 'Per il tuo evento' },
   { id: 'prenota', name: 'Prenota' },
 ] as const;

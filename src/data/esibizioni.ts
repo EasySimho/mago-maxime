@@ -33,7 +33,7 @@ export const ESIBIZIONI: Esibizione[] = [
     id: 'premi',
     titolo: 'Premi e riconoscimenti',
     testo: 'Primo posto ai Got Talent di Vigone e Busca con due esibizioni inedite di magia da palcoscenico.',
-    alt: ['Maxime al microfono, con il cappello e la maglietta con gli assi', 'Maxime al microfono con un braccio alzato', 'Maxime fa un effetto con le carte insieme a un ragazzo del pubblico'],
+    alt: ['Maxime al microfono, con il cappello e la maglietta con gli assi', 'Maxime sorride mentre fa un effetto con le carte sotto un pergolato', 'Maxime ride con le carte in mano tra gli ospiti di una cena, sotto le lucine'],
   },
   {
     id: 'cupole',
